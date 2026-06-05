@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 
-language: "en" # English
+language: "en-US"
+
 early_access: false
+
 inheritance: true
+
 reviews:
   profile: chill
   request_changes_workflow: false
-  high_level_summary: true
+  high_level_summary: false
+  high_level_summary_in_walkthrough: true
   commit_status: true
   poem: false
   review_status: false
@@ -24,17 +28,24 @@ reviews:
       enabled: false
   suggested_labels: true
   high_level_summary_instructions: |
+    - Provide a concise summary of the changes in bullet points.
     - Never use emoticons or emojis in the summary.
-    - Use bullet points or numbered lists for clarity.
+    - Do not include any 'Tips', footers, or instructions on how to customize settings.
     - Keep it short and each section should be no more than 200 words.
-    - The Changes Summary table should be concise with only essential file paths (relative to repo root).
-    - Divide the summary into five sections:
 
-    1. **Description**: Describe the main change in the pull request in 60 words max. Explain what was changed, why it was needed, and the approach taken.
-    2. **References**: A list of links to discussions, issues and pull requests related to the changes. You can look up for documentation, issues, or other pull requests that provide context or background for the changes.
-    3. **Dependencies & Requirements**: List any new dependencies added or updated. Mention environment variable changes, configuration updates, or version requirements.
-    4. **Contributor Summary**: A table showing contributions (lines of code added, removed, files changed) made by the contributor in this pull request. Format: `| Contributor | Lines Added | Lines Removed | Files Changed |`
-    5. **Changes Summary**: A table summarizing the changes made in the pull request, including file paths (relative to repo root) and a brief description of the change. Format: `| File Path | Change Description |`
+knowledge_base:
+  opt_out: false
+  automatic_repository_linking: false
+  issues:
+    scope: auto
+  pull_requests:
+    scope: auto
+  learnings:
+    scope: auto
+
 chat:
   auto_reply: false
   art: false
+  allow_non_org_members: false
+
+tone_instructions: "Be extremely concise. No pleasantries, no summaries, no follow-up suggestions. Only report actionable issues found in the code."
